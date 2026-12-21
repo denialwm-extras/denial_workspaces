@@ -1,3 +1,67 @@
 # Workspaces
 
-A plugin for the [Denial](https://github.com/denialwm/denial) desktop that adds a workspaces panel. The code is on the `initial` branch until it is merged.
+A small plugin for the [Denial](https://github.com/denialwm/denial) desktop.
+It adds a workspaces panel: see your workspaces, switch to one, add one, or
+remove the last one when it is empty.
+
+## Install
+
+```sh
+denial-plugins add https://github.com/denialwm-extras/denial_workspaces.git && denial-plugins apply
+```
+
+To go back to what you had before: `denial-plugins undo`. To remove it:
+`denial-plugins remove denial_workspaces && denial-plugins apply`.
+
+## What it does
+
+- **A panel at the top right of the monitor.** One chip per workspace. The
+  current workspace is filled, and a dot under the number marks a workspace
+  with windows. Click a chip to switch to that workspace.
+- **Add.** Adds one workspace, up to 9.
+- **Remove last.** Removes the last workspace, and only when it has no windows
+  on any monitor. It never goes below 2. When it can't remove, the panel says
+  why and nothing changes.
+- **All monitors.** The number of workspaces is one Denial setting, so adding
+  or removing changes it on every monitor.
+- **One thing at a time.** While a change is running, other presses are
+  ignored, not queued. The panel shows the result once Denial reports the new
+  number. Nothing is retried.
+
+## How to use it
+
+There are three actions:
+
+| Action | What it does |
+|---|---|
+| Show or hide workspaces (`denial_workspaces.toggle_panel`) | Opens or closes the panel on the monitor you are on. Changes nothing. |
+| Add workspace (`denial_workspaces.add`) | Adds one workspace and shows the result in the panel. |
+| Remove last empty workspace (`denial_workspaces.remove`) | Removes the last workspace if it is empty and shows the result in the panel. |
+
+**There are no default shortcuts.** Set them in **Settings → Workspaces**:
+type a shortcut, for example `Super+W`, and press Save. Leave a field empty
+to remove that shortcut.
+
+- A shortcut that is not valid or is already in use is refused. Nothing is
+  saved and the panel says why.
+- A saved shortcut goes into Denial's own shortcut list, so you also see it,
+  and can change it, in **Settings → Shortcuts**.
+
+To close the panel: **Esc**, the **X** button, or a click outside it.
+
+## What it changes on your system
+
+- **The number of workspaces** (Denial's workspace count setting), when you
+  use Add or Remove last.
+- **Its own settings**: the keys `denial_workspaces.*` in the plugins section
+  of Denial's settings. These hold the shortcuts typed in
+  Settings → Workspaces.
+- **Denial's shortcut list**, only for the shortcuts you set.
+
+Removing the plugin does not change the number of workspaces back. To drop
+its shortcuts too, empty the three fields in Settings → Workspaces before you
+remove it.
+
+## License
+
+GPL-3.0-only. See [LICENSE](LICENSE).
