@@ -1,0 +1,31 @@
+name: denial_workspaces
+description: Workspaces for Denial. A small panel to see and switch workspaces, add one, or remove the last one when it is empty, with shortcuts you set in Settings.
+publish_to: none
+version: 0.0.0
+environment:
+  sdk: ^3.13.0
+dependencies:
+  material_ui: ^1.4.0
+  flutter_riverpod: ^3.3.2
+  denial_sdk: '0.0.0'
+  denial_flutter_sdk: '0.0.0'
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+denial_plugin:
+  schema: 1
+  name: Workspaces
+  provides:
+    - contract: package:denial_flutter_sdk/actions.dart#ShellAction
+      id: denial_workspaces.add
+    - contract: package:denial_flutter_sdk/actions.dart#ShellAction
+      id: denial_workspaces.remove
+    - contract: package:denial_flutter_sdk/actions.dart#ShellAction
+      id: denial_workspaces.toggle_panel
+    - contract: package:denial_flutter_sdk/surfaces.dart#ShellSurface
+      id: denial_workspaces.panel
+    - contract: package:denial_flutter_sdk/plugin_settings.dart#ShellSettingsPage
+      id: denial_workspaces.settings
