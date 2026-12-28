@@ -1,5 +1,5 @@
 import 'package:denial_flutter_sdk/actions.dart';
-import 'package:denial_workspaces/denial_workspaces.dart';
+import 'package:licorice_workspaces/licorice_workspaces.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fakes.dart';
@@ -131,9 +131,9 @@ void main() {
     expect(
       [toggle.id, add.id, remove.id],
       [
-        'denial_workspaces.toggle_panel',
-        'denial_workspaces.add',
-        'denial_workspaces.remove',
+        'licorice_workspaces.toggle_panel',
+        'licorice_workspaces.add',
+        'licorice_workspaces.remove',
       ],
     );
     final context = ShellActionContext(services: FakeServices(), monitorId: 1);

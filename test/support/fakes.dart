@@ -6,7 +6,7 @@ import 'package:denial_flutter_sdk/services.dart';
 import 'package:denial_flutter_sdk/settings.dart';
 import 'package:denial_flutter_sdk/state.dart' show denialBridgeProvider;
 import 'package:denial_flutter_sdk/surfaces.dart';
-import 'package:denial_workspaces/denial_workspaces.dart';
+import 'package:licorice_workspaces/licorice_workspaces.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
@@ -188,6 +188,9 @@ class FakeBridge implements DenialBridge {
   static const _modifiers = {'Super', 'Ctrl', 'Alt', 'Shift'};
 
   List<DenialShortcutBinding> shortcuts;
+
+  /// Whether Denial lists the actions of the plugin yet.
+  bool listed = true;
   int revision = 1;
   final writes = <String>[];
   final validations = <String>[];
@@ -198,7 +201,7 @@ class FakeBridge implements DenialBridge {
     shortcuts: shortcuts,
     supportedActions: const [],
     supportedInputs: const [],
-    pluginActions: descriptors,
+    pluginActions: listed ? descriptors : const [],
   );
 
   /// Another client (e.g. Settings → Shortcuts) changed the list.

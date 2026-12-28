@@ -1,4 +1,4 @@
-name: denial_workspaces
+name: licorice_workspaces
 description: Workspaces for Denial. A small panel to see and switch workspaces, add one, or remove the last one when it is empty, with shortcuts you set in Settings.
 publish_to: none
 version: 0.0.0
@@ -17,15 +17,15 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 denial_plugin:
   schema: 1
-  name: Workspaces
+  name: Workspaces for Denial
   provides:
     - contract: package:denial_flutter_sdk/actions.dart#ShellAction
-      id: denial_workspaces.add
+      id: licorice_workspaces.add
     - contract: package:denial_flutter_sdk/actions.dart#ShellAction
-      id: denial_workspaces.remove
+      id: licorice_workspaces.remove
     - contract: package:denial_flutter_sdk/actions.dart#ShellAction
-      id: denial_workspaces.toggle_panel
+      id: licorice_workspaces.toggle_panel
     - contract: package:denial_flutter_sdk/surfaces.dart#ShellSurface
-      id: denial_workspaces.panel
+      id: licorice_workspaces.panel
     - contract: package:denial_flutter_sdk/plugin_settings.dart#ShellSettingsPage
-      id: denial_workspaces.settings
+      id: licorice_workspaces.settings

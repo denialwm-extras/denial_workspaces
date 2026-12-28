@@ -1,14 +1,15 @@
 import 'package:denial_flutter_sdk/models.dart';
 import 'package:denial_flutter_sdk/settings.dart';
-import 'package:denial_workspaces/denial_workspaces.dart';
+import 'package:licorice_workspaces/licorice_workspaces.dart';
+import 'package:licorice_workspaces/src/old_names.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fakes.dart';
 
-const panelOpt = 'denial_workspaces.shortcut.toggle_panel';
-const addOpt = 'denial_workspaces.shortcut.add';
-const removeOpt = 'denial_workspaces.shortcut.remove';
+const panelOpt = 'licorice_workspaces.shortcut.toggle_panel';
+const addOpt = 'licorice_workspaces.shortcut.add';
+const removeOpt = 'licorice_workspaces.shortcut.remove';
 
 /// The real ShortcutConfigurationController and ShellSettingsController of
 /// the installed SDK, over a fake deniald list and an in-memory settings
@@ -122,6 +123,37 @@ void main() {
       expect(r.boundTo(panelActionId), ['Super+W', 'Super+P']);
     },
   );
+
+  test('shortcuts set up as denial_workspaces move to the new names', () async {
+    final r = Rig(
+      shortcuts: [
+        pluginBinding('Super+W', 'denial_workspaces.toggle_panel'),
+        pluginBinding('Super+N', 'denial_workspaces.add'),
+        pluginBinding('Super+Q', 'denial_workspaces.gone'),
+        spawnBinding('Super+T', 'kitty'),
+      ],
+      // Shown in Settings by the old plugin. The keys themselves decide.
+      options: {'denial_workspaces.shortcut.add': 'Super+N'},
+    );
+    r.bridge.listed = false;
+    await r.start();
+    final names = OldNames(r.container);
+    addTearDown(names.close);
+    await r.settle();
+    expect(r.bridge.writes, isEmpty, reason: 'Denial does not list them yet');
+
+    r.bridge
+      ..listed = true
+      ..external(r.bridge.shortcuts);
+    await r.settle();
+    expect(r.boundTo(panelActionId), ['Super+W']);
+    expect(r.boundTo(addActionId), ['Super+N']);
+    expect(r.option(panelOpt), 'Super+W');
+    expect(r.option(addOpt), 'Super+N');
+    // Not one of the actions: left as it is.
+    expect(r.boundTo('denial_workspaces.gone'), ['Super+Q']);
+    expect(r.bridge.shortcuts, hasLength(4));
+  });
 
   test('conflict with another command or action is refused: nothing written, option reverted, reason shown', () async {
     final r = Rig(

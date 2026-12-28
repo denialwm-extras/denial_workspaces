@@ -1,6 +1,6 @@
 import 'package:denial_flutter_sdk/models.dart';
 import 'package:denial_flutter_sdk/settings.dart';
-import 'package:denial_workspaces/denial_workspaces.dart';
+import 'package:licorice_workspaces/licorice_workspaces.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fakes.dart';

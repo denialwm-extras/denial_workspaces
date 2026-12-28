@@ -8,7 +8,7 @@ import 'package:denial_flutter_sdk/settings.dart';
 import 'package:denial_flutter_sdk/surface_hosting.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:denial_flutter_sdk/theme.dart';
-import 'package:denial_workspaces/denial_workspaces.dart';
+import 'package:licorice_workspaces/licorice_workspaces.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -319,7 +319,7 @@ void main() {
       h.container
           .read(shellSettingsProvider.notifier)
           .setPluginOption(
-            'denial_workspaces.shortcut.toggle_panel',
+            'licorice_workspaces.shortcut.toggle_panel',
             'super+w',
           );
       await h.settle();
@@ -330,7 +330,7 @@ void main() {
         h.container
             .read(shellSettingsProvider)
             .plugins
-            .values['denial_workspaces.shortcut.toggle_panel'],
+            .values['licorice_workspaces.shortcut.toggle_panel'],
         'Super+W',
       );
       expect(
@@ -338,7 +338,7 @@ void main() {
             .store
             .settings
             .plugins
-            .values['denial_workspaces.shortcut.toggle_panel'],
+            .values['licorice_workspaces.shortcut.toggle_panel'],
         'Super+W',
         reason: 'persisted through the real settings controller',
       );
@@ -355,7 +355,7 @@ void main() {
       await h.settle();
       h.container
           .read(shellSettingsProvider.notifier)
-          .setPluginOption('denial_workspaces.shortcut.add', 'super+t');
+          .setPluginOption('licorice_workspaces.shortcut.add', 'super+t');
       await h.settle();
       await h.settle();
       expect(h.bridge.writes, isEmpty);
@@ -369,7 +369,7 @@ void main() {
         h.container
             .read(shellSettingsProvider)
             .plugins
-            .values['denial_workspaces.shortcut.add'],
+            .values['licorice_workspaces.shortcut.add'],
         '',
         reason: 'the option goes back to the binding in force (none)',
       );
@@ -380,7 +380,7 @@ void main() {
     'Settings page: one text row per action, ids match the synced fields',
     () {
       const page = WorkspacesSettings();
-      expect(page.id, 'denial_workspaces.settings');
+      expect(page.id, 'licorice_workspaces.settings');
       final rows = page.rows(_FakeContext());
       expect(
         rows.map((r) => r.option.id),

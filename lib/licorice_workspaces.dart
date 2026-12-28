@@ -16,16 +16,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'src/old_names.dart';
 import 'src/panel_controller.dart';
 import 'src/shortcut_sync.dart';
 
 export 'src/panel_controller.dart';
 export 'src/shortcut_sync.dart';
 
-const addActionId = 'denial_workspaces.add';
-const removeActionId = 'denial_workspaces.remove';
-const panelActionId = 'denial_workspaces.toggle_panel';
-const panelSurfaceId = 'denial_workspaces.panel';
+const addActionId = 'licorice_workspaces.add';
+const removeActionId = 'licorice_workspaces.remove';
+const panelActionId = 'licorice_workspaces.toggle_panel';
+const panelSurfaceId = 'licorice_workspaces.panel';
 const panelWidth = 340.0;
 const panelMaxHeight = 420.0;
 
@@ -34,7 +35,7 @@ final workspacesPanel = WorkspacesPanelController(
   limits: (minimum: minimumWorkspaceCount, maximum: maximumWorkspaceCount),
 );
 
-const settingsPageId = 'denial_workspaces.settings';
+const settingsPageId = 'licorice_workspaces.settings';
 const panelLabel = 'Show or hide workspaces';
 const addLabel = 'Add workspace';
 const removeLabel = 'Remove last empty workspace';
@@ -44,17 +45,17 @@ const removeLabel = 'Remove last empty workspace';
 const List<ShortcutField> shortcutFields = [
   (
     actionId: panelActionId,
-    optionId: 'denial_workspaces.shortcut.toggle_panel',
+    optionId: 'licorice_workspaces.shortcut.toggle_panel',
     label: panelLabel,
   ),
   (
     actionId: addActionId,
-    optionId: 'denial_workspaces.shortcut.add',
+    optionId: 'licorice_workspaces.shortcut.add',
     label: addLabel,
   ),
   (
     actionId: removeActionId,
-    optionId: 'denial_workspaces.shortcut.remove',
+    optionId: 'licorice_workspaces.shortcut.remove',
     label: removeLabel,
   ),
 ];
@@ -79,7 +80,7 @@ final class WorkspacesSettings implements ShellSettingsPage {
   @override
   String get id => settingsPageId;
   @override
-  String title(BuildContext context) => 'Workspaces';
+  String title(BuildContext context) => 'Workspaces for Denial';
   @override
   List<SettingsRow> rows(BuildContext context) => [
     for (final (field, label, about) in [
@@ -114,7 +115,7 @@ abstract class _WorkspacesAction implements ShellAction {
   final WorkspacesPanelController? _controller;
   WorkspacesPanelController get controller => _controller ?? workspacesPanel;
   @override
-  String get provider => 'Workspaces';
+  String get provider => 'Workspaces for Denial';
 }
 
 @Provides(ShellAction)
@@ -233,6 +234,7 @@ class WorkspacesSurfaceView extends StatefulWidget {
 
 class _WorkspacesSurfaceViewState extends State<WorkspacesSurfaceView> {
   WorkspaceHost? _host;
+  OldNames? _oldNames;
   int get _monitorId => widget.surface.environment.output.monitorId;
 
   @override
@@ -246,6 +248,7 @@ class _WorkspacesSurfaceViewState extends State<WorkspacesSurfaceView> {
       () => widget.controller.monitors,
     );
     _host = host;
+    if (widget.shortcuts != null) _oldNames = OldNames(container);
     widget.shortcuts?.attach(this, container);
     // Registering notifies listeners; never do that during a build.
     scheduleMicrotask(() {
@@ -262,6 +265,7 @@ class _WorkspacesSurfaceViewState extends State<WorkspacesSurfaceView> {
   @override
   void dispose() {
     widget.controller.unregister(this);
+    _oldNames?.close();
     widget.shortcuts?.detach(this);
     super.dispose();
   }

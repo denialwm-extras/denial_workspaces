@@ -1,7 +1,7 @@
-# Workspaces
+# Workspaces for Denial
 
-A small plugin for the [Denial](https://github.com/denialwm/denial) desktop.
-It adds a workspaces panel: see your workspaces, switch to one, add one, or
+A small plugin for the [Denial](https://github.com/denialwm/denial) desktop,
+from [Licorice Plugins](https://github.com/licorice-plugins). It adds a workspaces panel: see your workspaces, switch to one, add one, or
 remove the last one when it is empty.
 
 ## Screenshots
@@ -10,16 +10,25 @@ remove the last one when it is empty.
   <img src="docs/screenshots/settings.png" width="70%" alt="The Workspaces page, with a shortcut field for each action">
 </p>
 
-A real capture of the plugin page in [Denial Desktop Settings](https://github.com/denialwm-extras/denial_desktop_settings).
+A real capture of the plugin page in [Desktop Settings for Denial](https://github.com/licorice-plugins/licorice_desktop_settings).
 
 ## Install
 
 ```sh
-denial-plugins add https://github.com/denialwm-extras/denial_workspaces.git && denial-plugins apply
+denial-plugins add https://github.com/licorice-plugins/licorice_workspaces.git && denial-plugins apply
 ```
 
 To go back to what you had before: `denial-plugins undo`. To remove it:
-`denial-plugins remove denial_workspaces && denial-plugins apply`.
+`denial-plugins remove licorice_workspaces && denial-plugins apply`.
+
+### If you had it as `denial_workspaces`
+
+The package was renamed, so Denial sees a new plugin. Swap the two in one go;
+your settings and shortcuts are kept:
+
+```sh
+denial-plugins remove denial_workspaces && denial-plugins add https://github.com/licorice-plugins/licorice_workspaces.git && denial-plugins apply
+```
 
 ## What it does
 
@@ -42,11 +51,11 @@ There are three actions:
 
 | Action | What it does |
 |---|---|
-| Show or hide workspaces (`denial_workspaces.toggle_panel`) | Opens or closes the panel on the monitor you are on. Changes nothing. |
-| Add workspace (`denial_workspaces.add`) | Adds one workspace and shows the result in the panel. |
-| Remove last empty workspace (`denial_workspaces.remove`) | Removes the last workspace if it is empty and shows the result in the panel. |
+| Show or hide workspaces (`licorice_workspaces.toggle_panel`) | Opens or closes the panel on the monitor you are on. Changes nothing. |
+| Add workspace (`licorice_workspaces.add`) | Adds one workspace and shows the result in the panel. |
+| Remove last empty workspace (`licorice_workspaces.remove`) | Removes the last workspace if it is empty and shows the result in the panel. |
 
-**There are no default shortcuts.** Set them in **Settings → Workspaces**:
+**There are no default shortcuts.** Set them in **Settings → Workspaces for Denial**:
 type a shortcut, for example `Super+W`, and press Save. Leave a field empty
 to remove that shortcut.
 
@@ -61,14 +70,20 @@ To close the panel: **Esc**, the **X** button, or a click outside it.
 
 - **The number of workspaces** (Denial's workspace count setting), when you
   use Add or Remove last.
-- **Its own settings**: the keys `denial_workspaces.*` in the plugins section
+- **Its own settings**: the keys `licorice_workspaces.*` in the plugins section
   of Denial's settings. These hold the shortcuts typed in
-  Settings → Workspaces.
+  Settings → Workspaces for Denial.
 - **Denial's shortcut list**, only for the shortcuts you set.
 
 Removing the plugin does not change the number of workspaces back. To drop
-its shortcuts too, empty the three fields in Settings → Workspaces before you
+its shortcuts too, empty the three fields in Settings → Workspaces for Denial before you
 remove it.
+
+## Trademarks
+
+Licorice Plugins is not affiliated with the Denial project. Denial™ and the
+Denial logo are trademarks of Doctor Logix. See the
+[trademark policy](https://github.com/denialwm/denial/blob/main/TRADEMARKS.md).
 
 ## License
 
