@@ -4,6 +4,14 @@ A small plugin for the [Denial](https://github.com/denialwm/denial) desktop.
 It adds a workspaces panel: see your workspaces, switch to one, add one, or
 remove the last one when it is empty.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" width="70%" alt="The Workspaces page, with a shortcut field for each action">
+</p>
+
+A real capture of the plugin page in [Denial Desktop Settings](https://github.com/denialwm-extras/denial_desktop_settings).
+
 ## Install
 
 ```sh
